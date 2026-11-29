@@ -1,12 +1,17 @@
-# T17 actual operator exercise
+# Проверка цикла переобучения
+
+Ниже сохранена инструкция прогона T17 с историческими идентификаторами образов,
+моделей и каталогов. Для нового запуска нужны собственная конфигурация и
+актуальные идентификаторы. Описание контура — в [retraining.md](retraining.md),
+результаты — в [retraining-evidence.md](retraining-evidence.md).
 
 This is an executable recipe for the concrete native adapters in
 `monitoring.exercise`. It is not an execution receipt. The controlled-clock
 unittest uses fixture transports; only the explicit commands below exercise real
 Airflow/native volumes/provider/MLflow/T11/T12/T13. No command approves or
-activates automatically. Run from the clean committed/pushed issue18 checkout.
+activates automatically. Run from the clean checkout of the source SHA recorded for the exercise.
 
-## Source-only overlays, coordinator only
+## Подготовка образов
 
 The running cached Airflow53ee read-only config query confirmed
 `core.dags_folder=/opt/airflow/dags`. Its actual runtime is Airflow3.3.2 /
@@ -20,11 +25,11 @@ python3 -B docker/retraining/prepare.py --repository "$PWD" --output /private/tm
 The context is an explicit committed Git archive of src, dags, two overlay
 Dockerfiles and the monitoring entrypoint. It excludes local state/credentials,
 source/test/corpus/split bodies, caches and Git internals. Context inventory and
-source SHA are saved in `context.json`. Root supplies the exact frozen SHA as
+source SHA are saved in `context.json`. The operator supplies the exact frozen SHA as
 `SOURCE_SHA`; source changes require another context/image identity.
 
-After root verifies SQL0active runs, backup existing runtime override/image
-receipt/private airflow.env identities and sanitized source Git identity. Root
+After operator verifies SQL0active runs, backup existing runtime override/image
+receipt/private airflow.env identities and sanitized source Git identity. The operator
 alone may assign owned local base tags, verify their exact IDs, then execute
 source-only builds (network none, cached dependencies). Raw sha256 image IDs are
 valid run/inspect references but are not used as Dockerfile FROM references:
@@ -40,16 +45,16 @@ The build helper rejects raw-ID base arguments, verifies tag→ID and every
 context file against the committed Git blob before invoking build; without
 `--execute` it checks and prints the command only. The monitoring base is the
 existing Pandas2 dependency-only image; the overlay supplies its actual
-entrypoint/CMD. Root must retain the old image
+entrypoint/CMD. The operator must retain the old image
 receipt, save the new actual image ID/OS/architecture/labels and update the
 existing native `/state/image.json` and runtime override coherently before
 recreating **only** Airflow. Existing core/foreign services, volumes, credentials
 and mounts remain. Refresh the already sanitized Git source to the exact
 published commit. The new source and both DAG files must appear in the image;
 unpause monitor_and_retrain/train_candidate through the public API only after
-root's SDK/serialization/source/image checks. No Docker socket/host state mount.
+operator's SDK/serialization/source/image checks. No Docker socket/host state mount.
 
-## Concrete private inputs after images exist
+## Конфигурация запуска
 
 `TRAINING_IMAGE_ID` and `MONITORING_IMAGE_ID` are the actual built image digests,
 not tags. The command reads metadata and file existence only; password/dvc.env
@@ -60,12 +65,12 @@ python3 -B docker/retraining/configure.py --repository "$PWD" --evidence /privat
 ```
 
 The default T13 state is `~/.local/state/ats-mlops`; override `--release-state`
-explicitly if root selects another state. Default ACTIVE13/epoch3 must match the
+explicitly if operator selects another state. Default ACTIVE13/epoch3 must match the
 reused checked reference exactly during fresh host T13 consistency checks.
 The private API/event namespace is `ats-t17-<source-prefix>`, port3018. Native
 policy is `/state/retraining/policy.sqlite3`, separate from the T10 ledger.
 
-## Actual phases, each explicitly authorized by root's resource window
+## Этапы проверки
 
 Use the generated `exercise.json` for every phase. `recipe` only describes the
 steps; the other commands execute real effects. No callbacks are accepted.
@@ -129,13 +134,12 @@ PYTHONPATH=src:. python3 -B -m ats_mlops.monitoring.exercise reference-ready --c
 ```
 
 Review `actual/candidate.json`, staged gate/check/package hashes and
-`actual/reference-ready.json`. Only root may separately approve/activate that
+`actual/reference-ready.json`. An authorized operator must separately approve/activate that
 named staged release via existing T13 (`ats-mlops release --state-dir STATE
 approve RELEASE --actor agent-operator`, then `activate RELEASE`). This is the
-separate coordinator-controlled operator step; existing agent-operator
-authorization applies and no additional user confirmation is requested.
+separate approval step under the existing A3 policy for agent-operator.
 No activation is implied by waiting_approval.
-After root's actual ready/alias/journal check:
+After operator's actual ready/alias/journal check:
 
 ```sh
 PYTHONPATH=src:. python3 -B -m ats_mlops.monitoring.exercise reference --config /private/tmp/ats-issue-18-actual-20261026/exercise.json
@@ -147,7 +151,7 @@ again, then native intent/reconcile updates the single policy cursor. Required
 schema3 backing files include full sanitized `data-training-guard.json`, approval,
 numeric rows and groups; hashes are auditable after workers exit. A changed rule
 fails closed and requires a separate protocol revision. Evidence does not claim
-ACTIVATION until root A3 has actually completed.
+ACTIVATION until operator A3 has actually completed.
 
 After actual cursor reconciliation, `cooldown` creates two fresh real signal
 windows on the new ACTIVE/reference using its own labelled fixture resources

@@ -18,3 +18,5 @@ dist/
 mlruns/
 mlartifacts/
 bentoml/
+.idea/
+.DS_Store
